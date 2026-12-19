@@ -1,9 +1,15 @@
+import { samples } from "./samples.js";
+
 const editor = document.querySelector("#source");
 const canvas = document.querySelector(".preview canvas");
 const output = document.querySelector("#console");
 const status = document.querySelector("#runtime");
 const run = document.querySelector("#run");
-const presets = document.querySelectorAll("[data-factor]");
+const presets = document.querySelectorAll(".presets button");
+const programs = document.querySelectorAll("[data-program]");
+const drafts = new Map();
+samples.pattern.source = editor.defaultValue;
+let program = "pattern";
 const context = canvas.getContext("2d");
 let compiled;
 let worker;
@@ -17,6 +23,13 @@ async function loadRuntime() {
   return WebAssembly.compile(await new Response(stream).arrayBuffer());
 }
 
+function dot(x, y, radius, hue) {
+  context.fillStyle = `hsla(${hue}, 100%, 61%, .78)`;
+  context.beginPath();
+  context.arc(x, y, radius, 0, Math.PI * 2);
+  context.fill();
+}
+
 function draw(pairs) {
   const count = 1 + pairs.reduce((max, [a, b]) => Math.max(max, a, b), 0);
   const angle = 2 * Math.PI / count;
@@ -26,7 +39,7 @@ function draw(pairs) {
   context.clearRect(0, 0, 1000, 1000);
   context.globalCompositeOperation = "lighter";
   context.fillStyle = "#ffb56f";
-  for (let i = 0; i < Math.min(count, 1500); i++) {
+  for (let i = 0; program === "pattern" && i < Math.min(count, 1500); i++) {
     context.fillRect(...pin(i), 3, 3);
   }
   context.lineWidth = 1.7;
@@ -37,12 +50,22 @@ function draw(pairs) {
     const progress = instant ? 1 : Math.min(1, (now - start) / 1100);
     while (index < pairs.length * progress) {
       const [a, b] = pairs[index++];
-      const hue = 21 + 24 * Math.cos(a * angle * 3);
-      context.strokeStyle = `hsla(${hue}, 100%, 54%, .56)`;
-      context.beginPath();
-      context.moveTo(...pin(a));
-      context.lineTo(...pin(b));
-      context.stroke();
+      if (program === "pattern") {
+        const hue = 21 + 24 * Math.cos(a * angle * 3);
+        context.strokeStyle = `hsla(${hue}, 100%, 54%, .56)`;
+        context.beginPath();
+        context.moveTo(...pin(a));
+        context.lineTo(...pin(b));
+        context.stroke();
+      } else if (program === "sunflower") {
+        const t = a * Math.PI / 180;
+        const radius = 460 * Math.sqrt(b / pairs.length);
+        dot(500 + radius * Math.cos(t), 500 + radius * Math.sin(t), 10, 5 + radius / 8);
+      } else if (program === "triangle") {
+        dot(500 + a * 455, 560 - b * 455, 3.8, 177 + 40 * a + 28 * b);
+      } else {
+        dot(500 + a * 340, 500 - b * 1040, 3.3, 268 + 55 * a);
+      }
     }
     if (index < pairs.length) frame = requestAnimationFrame(reveal);
   }
@@ -76,7 +99,9 @@ function render(result) {
   });
   const drawable = !result.stdout_truncated && pairs.length <= 5000 && pairs.every(pair =>
     Array.isArray(pair) && pair.length === 2 &&
-    pair.every(n => Number.isSafeInteger(n) && n >= 0 && n < 1000000));
+    pair.every(n => Number.isFinite(n) && Math.abs(n) < 1000000) &&
+    (program !== "pattern" || pair.every(n => Number.isInteger(n) && n >= 0)) &&
+    (program !== "sunflower" || pair[1] >= 0));
   if (drawable) {
     output.hidden = true;
     draw(pairs);
@@ -121,27 +146,53 @@ async function execute() {
   }
 }
 
-function syncPresets() {
-  for (const button of presets) {
-    button.setAttribute("aria-pressed", editor.value === sample(button.dataset.factor));
-  }
+function chooseProgram(name) {
+  drafts.set(program, editor.value);
+  program = name;
+  const sample = samples[name];
+  editor.value = drafts.get(name) ?? sample.source;
+  editor.scrollTop = 0;
+  document.querySelector("#hint").textContent = sample.description;
+  canvas.setAttribute("aria-label", name + ".sl drawing. " + sample.description);
+  document.querySelector(".presets span").textContent = sample.label;
+  programs.forEach(button => button.setAttribute("aria-pressed", button.dataset.program === name));
+  presets.forEach((button, index) => {
+    const value = sample.values[index];
+    button.textContent = name === "pattern" ? "×" + value : name === "sunflower" ? value + "°" : value;
+  });
+  syncPresets();
 }
-function sample(factor) {
-  return editor.defaultValue.replace("factor = 7", "factor = " + factor);
+
+function syncPresets() {
+  const { variable, values } = samples[program];
+  const assignment = new RegExp(`^let ${variable} = [0-9.]+$`, "m");
+  const current = editor.value.match(assignment)?.[0];
+  presets.forEach((button, index) => {
+    const replacement = `let ${variable} = ${values[index]}`;
+    button.disabled = !current;
+    button.setAttribute("aria-pressed", current === replacement);
+    button.onclick = () => {
+      editor.value = editor.value.replace(assignment, replacement);
+      syncPresets();
+      execute();
+    };
+  });
 }
 editor.addEventListener("input", syncPresets);
 editor.addEventListener("keydown", event => {
   if ((event.ctrlKey || event.metaKey) && event.key === "Enter") execute();
 });
 run.addEventListener("click", () => worker ? finish("Stopped") : execute());
-for (const button of [...presets, document.querySelector("#restore")]) {
-  button.addEventListener("click", () => {
-    editor.value = sample(button.dataset.factor || 7);
-    syncPresets();
-    execute();
-  });
-}
-syncPresets();
+programs.forEach(button => button.addEventListener("click", () => {
+  chooseProgram(button.dataset.program);
+  execute();
+}));
+document.querySelector("#restore").addEventListener("click", () => {
+  editor.value = samples[program].source;
+  syncPresets();
+  execute();
+});
+chooseProgram("pattern");
 const observer = new IntersectionObserver(([entry]) => {
   if (!entry.isIntersecting) return;
   observer.disconnect();

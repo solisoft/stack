@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://stack.solisoft.net<%= @path %>">
   <meta property="og:image" content="https://stack.solisoft.net/assets/processor.webp">
   <link rel="icon" href="/assets/layers.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/stack.css?v=3">
+  <link rel="stylesheet" href="/assets/stack.css?v=4">
   <script defer src="/assets/menu.js"></script>
 </head>
 <body data-no-nav>

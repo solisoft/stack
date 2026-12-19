@@ -314,7 +314,6 @@ meter::-moz-meter-bar { background: var(--fill); }
 .studio-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 16px clamp(14px, 2vw, 28px); font-size: .9rem; }
 .studio button { border: 1px solid #515151; border-radius: 6px; padding: 7px 12px; cursor: pointer; color: inherit; background: transparent; }
 .studio button:hover, .presets button[aria-pressed=true] { border-color: var(--hot); color: var(--hot); }
-.studio-row strong { font: 600 1rem var(--mono); }
 .studio a:hover { text-decoration: underline; }
 #source { display: block; width: 100%; flex: 1; background: #141414; color: #ffbc96; resize: none; padding: clamp(14px, 2vw, 28px); font: clamp(.86rem, 1.25vw, 1.1rem)/1.65 var(--mono); border: 0; border-block: 1px solid #383838; }
 #source:focus { outline-offset: -2px; }
@@ -331,4 +330,16 @@ meter::-moz-meter-bar { background: var(--fill); }
   #source { font-size: 16px; }
   .presets button { padding: 7px 9px; }
   .studio-row { font-size: .81rem; }
+}
+.programs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.programs button { cursor: pointer; border: 1px solid #444; color: #ddd; background: transparent; padding: 12px 18px; border-radius: 7px; font: 600 .94rem var(--mono); }
+.programs button:hover { border-color: var(--hot); }
+.programs button[aria-pressed=true] { color: #111; background: var(--hot); border-color: var(--hot); }
+#hint { max-width: 47ch; color: #ddd; }
+.presets button:disabled { opacity: .5; cursor: default; }
+@media (max-width: 600px) {
+  .programs { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .programs button { padding: 12px 4px; font-size: .85rem; }
+  .presets span { flex-basis: 100%; }
+  .presets button { flex: 1; padding-inline: 5px; }
 }

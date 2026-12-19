@@ -51,24 +51,30 @@
   <section class="section wrap" id="wasm" aria-labelledby="wasm-title">
     <div class="section-head">
       <div><p class="eyebrow">LIVE DEMO / WEBASSEMBLY</p><h2 id="wasm-title">Draw with Soli.</h2></div>
-      <p>Each pair of numbers connects two pins on a circle. Edit the code or pick a multiplier to redraw it. Soli runs in your browser. Your code stays here.</p>
+      <p>Pick a program, edit its code and run it in your browser. Soli computes the coordinates in WebAssembly. Your code stays here.</p>
+    </div>
+    <div class="programs" role="group" aria-label="Choose a Soli program">
+      <button type="button" data-program="pattern" aria-pressed="true">pattern.sl</button>
+      <button type="button" data-program="sunflower" aria-pressed="false">sunflower.sl</button>
+      <button type="button" data-program="triangle" aria-pressed="false">triangle.sl</button>
+      <button type="button" data-program="orbit" aria-pressed="false">orbit.sl</button>
     </div>
     <div class="studio">
       <div class="editor">
-        <div class="studio-row"><strong>pattern.sl</strong><button id="restore" type="button">Reset</button></div>
-        <textarea id="source" aria-label="Edit Soli code" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">let pins = 360
+        <div class="studio-row"><span id="hint"></span><button id="restore" type="button">Reset</button></div>
+        <textarea id="source" aria-label="Edit Soli code" aria-describedby="hint" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">let pins = 360
 let factor = 7
 
 for i in 0..(pins - 1)
   let next = i * factor % pins
   print([i, next])
 end</textarea>
-        <div class="studio-row presets" role="group" aria-label="Change multiplier and run">
-          <span>Multiplier</span>
-          <button type="button" data-factor="2">×2</button>
-          <button type="button" data-factor="7">×7</button>
-          <button type="button" data-factor="19">×19</button>
-          <button type="button" data-factor="89">×89</button>
+        <div class="studio-row presets" role="group" aria-label="Change parameter and run">
+          <span></span>
+          <button type="button"></button>
+          <button type="button"></button>
+          <button type="button"></button>
+          <button type="button"></button>
         </div>
         <div class="studio-row">
           <button type="button" id="run">▶ Run Soli</button>
@@ -83,7 +89,7 @@ end</textarea>
     </div>
     <noscript>Enable JavaScript to run the WebAssembly sample.</noscript>
   </section>
-  <script type="module" src="/assets/draw.js"></script>
+  <script type="module" src="/assets/draw.js?v=2"></script>
 
   <section class="section wrap" id="stack" aria-labelledby="stack-title">
     <div class="section-head">

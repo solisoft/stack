@@ -11,7 +11,14 @@
   <meta property="og:title" content="<%= @title %>">
   <meta property="og:description" content="<%= @description %>">
   <meta property="og:url" content="https://stack.solisoft.net<%= @path %>">
-  <meta property="og:image" content="https://stack.solisoft.net/assets/processor.webp">
+  <meta property="og:image" content="https://stack.solisoft.net/assets/<%= @card %>">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="<%= @title %> A layered Soli chip with a glowing orange core.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://stack.solisoft.net/assets/<%= @card %>">
+  <meta name="twitter:image:alt" content="<%= @title %> A layered Soli chip with a glowing orange core.">
   <link rel="icon" href="/assets/layers.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/stack.css?v=5">
   <script defer src="/assets/menu.js"></script>

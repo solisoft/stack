@@ -23,6 +23,8 @@ node scripts/verify-wasm.mjs "$temp/home"
 for path in wasm/soli.wasm.gz wasm/soli_playground.js wasm/jspi.js js/playground-worker.js; do
   curl -fsS -m 8 "$base/$path" | cmp - "public/$path"
 done
-for file in stack.css samples.js draw.js menu.js stack.js layers.svg processor.webp space-grotesk.woff2; do
+grep -Fq 'property="og:image" content="https://stack.solisoft.net/assets/og-stack.jpg"' "$temp/home"
+grep -Fq 'property="og:image" content="https://stack.solisoft.net/assets/og-docs.jpg"' "$temp/docs"
+for file in og-stack.jpg og-docs.jpg stack.css samples.js draw.js menu.js stack.js layers.svg processor.webp space-grotesk.woff2; do
   curl -fsS -m 8 "$base/assets/$file" | cmp - "public/assets/$file"
 done

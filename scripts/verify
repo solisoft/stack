@@ -13,6 +13,8 @@ curl -fsS --retry 8 --retry-connrefused --retry-delay 1 -m 5 "$base/up" -o /dev/
 kill -0 "$pid"
 curl -fsS -m 8 "$base/" -o "$temp/home"
 grep -Fq 'id="benchmarks"' "$temp/home"
+grep -Fq 'href="#walkthrough"' "$temp/home"
+grep -Fq 'id="walkthrough"' "$temp/home"
 grep -Fq 'https://soli.solisoft.net/playground' "$temp/home"
 grep -Fq 'href="/docs"' "$temp/home"
 curl -fsS -m 8 "$base/docs" -o "$temp/docs"

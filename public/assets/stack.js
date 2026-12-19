@@ -67,6 +67,7 @@ function selectTrace(name) {
 for (const button of buttons) {
   button.addEventListener("click", () => selectTrace(button.dataset.trace));
 }
+document.querySelector('a[href="#walkthrough"]').addEventListener("click", () => selectTrace("read"));
 selectTrace("read");
 scenarios.hidden = false;
 

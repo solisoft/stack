@@ -6,6 +6,7 @@
       <div class="actions">
         <a class="button primary" href="#wasm">Try Soli <span aria-hidden="true">↓</span></a>
         <a class="compare" href="#benchmarks">See benchmarks ↓</a>
+        <a class="compare" href="#walkthrough">Follow one order through the stack ↓</a>
       </div>
     </div>
     <div class="hero-visual" aria-hidden="true">
@@ -135,7 +136,7 @@ end</textarea>
       <div><p class="eyebrow">02 / ARCHITECTURE</p><h2 id="architecture-title">Follow the flow.</h2></div>
       <p>Follow an example order through the stack, from the HTTPS request to the services it can call.</p>
     </div>
-    <div class="explorer">
+    <div class="explorer" id="walkthrough">
       <div class="explorer-bar">
         <span class="category">ORDER SERVICE / ILLUSTRATIVE TRACE</span>
         <div class="scenarios" role="group" aria-label="Choose a trace" hidden>
@@ -266,4 +267,4 @@ soli graph query <i>"refund flow"</i> --json --limit 5 --hops 1</code></pre>
     </div>
   </section>
 </main>
-<script defer src="/assets/stack.js?v=2"></script>
+<script defer src="/assets/stack.js?v=3"></script>

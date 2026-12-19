@@ -132,11 +132,11 @@ end</textarea>
   </section>
 
   <section class="section wrap architecture" id="architecture" aria-labelledby="architecture-title">
-    <div class="section-head">
+    <div class="section-head" id="walkthrough">
       <div><p class="eyebrow">02 / ARCHITECTURE</p><h2 id="architecture-title">Follow the flow.</h2></div>
       <p>Follow an example order through the stack, from the HTTPS request to the services it can call.</p>
     </div>
-    <div class="explorer" id="walkthrough">
+    <div class="explorer">
       <div class="explorer-bar">
         <span class="category">ORDER SERVICE / ILLUSTRATIVE TRACE</span>
         <div class="scenarios" role="group" aria-label="Choose a trace" hidden>

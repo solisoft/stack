@@ -308,3 +308,27 @@ meter::-moz-meter-bar { background: var(--fill); }
   .contents a { font-size: 1rem; gap: 8px; }
   .chapters section { padding: 30px 0; }
 }
+
+.studio { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #444; border-radius: 14px; overflow: hidden; background: #1c1c1c; }
+.editor { display: flex; flex-direction: column; min-width: 0; }
+.studio-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 16px clamp(14px, 2vw, 28px); font-size: .9rem; }
+.studio button { border: 1px solid #515151; border-radius: 6px; padding: 7px 12px; cursor: pointer; color: inherit; background: transparent; }
+.studio button:hover, .presets button[aria-pressed=true] { border-color: var(--hot); color: var(--hot); }
+.studio-row strong { font: 600 1rem var(--mono); }
+.studio a:hover { text-decoration: underline; }
+#source { display: block; width: 100%; flex: 1; background: #141414; color: #ffbc96; resize: none; padding: clamp(14px, 2vw, 28px); font: clamp(.86rem, 1.25vw, 1.1rem)/1.65 var(--mono); border: 0; border-block: 1px solid #383838; }
+#source:focus { outline-offset: -2px; }
+.presets { justify-content: flex-start; flex-wrap: wrap; padding-bottom: 4px; }
+.presets span { margin-right: 6px; color: #ccc; }
+#run { background: var(--hot); border-color: var(--hot); color: #111; font-weight: 700; padding: 10px 18px; }
+#run:hover { background: #ffac7b; }
+.preview { min-width: 0; position: relative; display: grid; place-items: center; background: radial-gradient(ellipse, #2c1913, #090908 69%); padding: 12px 12px 44px; }
+.preview canvas { width: min(100%, 470px); height: auto; }
+#runtime { position: absolute; bottom: 14px; text-align: center; color: #e6ddd8; font: .8rem/1.5 var(--mono); }
+#console { position: absolute; inset: 12px 12px 46px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; color: #ffd2b8; font: .91rem/1.6 var(--mono); padding: 12px; }
+@media (max-width: 820px) {
+  .studio { grid-template-columns: minmax(0, 1fr); }
+  #source { font-size: 16px; }
+  .presets button { padding: 7px 9px; }
+  .studio-row { font-size: .81rem; }
+}

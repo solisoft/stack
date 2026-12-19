@@ -4,7 +4,7 @@
       <h1 id="headline">Build more.<br>Use less CPU<br><em>and RAM.</em></h1>
       <p class="intro">Soli combines a language and a full MVC framework in one binary. Build your app, query your data and deploy on your own machines.</p>
       <div class="actions">
-        <a class="button primary" href="https://soli.solisoft.net/playground">Try Soli <span aria-hidden="true">↗</span></a>
+        <a class="button primary" href="#wasm">Try Soli <span aria-hidden="true">↓</span></a>
         <a class="compare" href="#benchmarks">See benchmarks ↓</a>
       </div>
     </div>
@@ -47,6 +47,43 @@
       </div>
     </div>
   </section>
+
+  <section class="section wrap" id="wasm" aria-labelledby="wasm-title">
+    <div class="section-head">
+      <div><p class="eyebrow">LIVE DEMO / WEBASSEMBLY</p><h2 id="wasm-title">Draw with Soli.</h2></div>
+      <p>Each pair of numbers connects two pins on a circle. Edit the code or pick a multiplier to redraw it. Soli runs in your browser. Your code stays here.</p>
+    </div>
+    <div class="studio">
+      <div class="editor">
+        <div class="studio-row"><strong>pattern.sl</strong><button id="restore" type="button">Reset</button></div>
+        <textarea id="source" aria-label="Edit Soli code" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">let pins = 360
+let factor = 7
+
+for i in 0..(pins - 1)
+  let next = i * factor % pins
+  print([i, next])
+end</textarea>
+        <div class="studio-row presets" role="group" aria-label="Change multiplier and run">
+          <span>Multiplier</span>
+          <button type="button" data-factor="2">×2</button>
+          <button type="button" data-factor="7">×7</button>
+          <button type="button" data-factor="19">×19</button>
+          <button type="button" data-factor="89">×89</button>
+        </div>
+        <div class="studio-row">
+          <button type="button" id="run">▶ Run Soli</button>
+          <a href="https://soli.solisoft.net/playground">Full playground ↗</a>
+        </div>
+      </div>
+      <div class="preview">
+        <canvas width="1000" height="1000" aria-label="Pattern drawn from the pairs printed by Soli" role="img"></canvas>
+        <pre id="console" hidden></pre>
+        <output id="runtime" role="status">Waiting for WebAssembly…</output>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to run the WebAssembly sample.</noscript>
+  </section>
+  <script type="module" src="/assets/draw.js"></script>
 
   <section class="section wrap" id="stack" aria-labelledby="stack-title">
     <div class="section-head">

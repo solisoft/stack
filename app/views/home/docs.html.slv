@@ -27,7 +27,7 @@ cd shop
 soli serve . --dev</code></pre>
           <p>Suppose checkout slows down as the cart fills up. Open the dev bar’s DB panel and look for the same product query repeated once per item. Fetch those products in one batch, reload the page and compare the query count. You can see the effect of the fix on the request you just made.</p>
           <p>To catch regressions, add a checkout test and run <code>soli test --fail-on-n1</code> in CI. The test run fails if Soli detects an N+1 query pattern.</p>
-          <div class="resources"><a href="https://soli.solisoft.net/docs">Soli docs ↗</a><a href="https://soli.solisoft.net/playground">Try the language ↗</a><a href="https://soli.solisoft.net/docs/development-tools/debugging">Debug a request ↗</a><a href="/#benchmarks">Compare CPU &amp; RAM →</a></div>
+          <div class="resources"><a href="https://soli.solisoft.net/docs">Soli docs ↗</a><a href="/#wasm">Draw with Soli in WebAssembly →</a><a href="https://soli.solisoft.net/docs/development-tools/debugging">Debug a request ↗</a><a href="/#benchmarks">Compare CPU &amp; RAM →</a></div>
         </section>
         <section id="db">
           <p class="eyebrow">02 / MULTI-MODEL DATABASE</p>

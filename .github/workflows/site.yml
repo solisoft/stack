@@ -1,0 +1,60 @@
+name: Verify and deploy Soli Stack
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Install Soli 3.3.6
+        run: |
+          grep -Fx 'soli_version = "=3.3.6"' soli.toml
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/solisoft/soli_lang/releases/download/v3.3.6/soli-linux-amd64.tar.gz -o soli.tar.gz
+          echo 'a78ecf49f03f4c589051e3b7bdef7be7726ebc5742e43e25315f8c5ea31c5e4a  soli.tar.gz' | sha256sum -c
+          tar xzf soli.tar.gz soli
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - run: scripts/verify
+
+  production:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    concurrency:
+      group: production
+      cancel-in-progress: false
+    environment:
+      name: production
+      url: https://stack.solisoft.net
+    steps:
+      - name: Deploy verified main revision
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          KEY: ${{ secrets.SSH_DEPLOY_KEY }}
+          HOST_KEYS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          umask 077
+          cd "$RUNNER_TEMP"
+          trap 'unlink stack-key; unlink stack-hosts' EXIT
+          printf '%s\n' "$KEY" > stack-key
+          printf '%s\n' "$HOST_KEYS" > stack-hosts
+          ssh -T -o BatchMode=yes -o ConnectTimeout=15 -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile=stack-hosts -i stack-key "rocky@$HOST" "$GITHUB_SHA"
+      - name: Check public HTTPS and revision
+        run: |
+          site=https://stack.solisoft.net
+          curl -fsS --retry 4 "$site/up" -o /dev/null
+          curl -fsS --retry 4 "$site/" -o home.html
+          grep -Fq 'id="benchmarks"' home.html
+          test "$(curl -fsS --retry 4 "$site/revision.txt?rev=$GITHUB_SHA")" = "$GITHUB_SHA"

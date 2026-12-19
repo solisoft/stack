@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 36" fill="#ff4900">
+  <path id="layer" d="M1 12 19 1h22L23 12Z"/>
+  <use href="#layer" y="11.5"/>
+  <use href="#layer" y="23"/>
+</svg>

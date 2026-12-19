@@ -1,0 +1,10 @@
+name = "stack.solisoft.net"
+domain = "stack.solisoft.net"
+start_script = "soli serve . --port $PORT --workers $WORKERS --strict-port"
+workers = 2
+health_check = "/up"
+graceful_timeout = 30
+
+[development]
+start_script = "./serve.sh $PORT $WORKERS"
+workers = 1

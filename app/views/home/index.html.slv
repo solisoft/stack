@@ -1,0 +1,225 @@
+<main id="main">
+  <section class="hero wrap" aria-labelledby="headline">
+    <div class="hero-copy">
+      <h1 id="headline">Build more.<br>Use less CPU<br><em>and RAM.</em></h1>
+      <p class="intro">Soli combines a language and a full MVC framework in one binary. Build your app, query your data and deploy on your own machines.</p>
+      <div class="actions">
+        <a class="button primary" href="https://soli.solisoft.net/playground">Try Soli <span aria-hidden="true">↗</span></a>
+        <a class="compare" href="#benchmarks">See benchmarks ↓</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <img fetchpriority="high" src="/assets/processor.webp" width="1254" height="1254" alt="">
+      <span>Language</span><span>Framework</span><span>Runtime</span>
+    </div>
+  </section>
+
+  <section id="benchmarks" aria-label="Application server benchmarks">
+    <div class="wrap">
+      <div class="bench-row">
+        <strong>Database + HTML · 50 rows</strong>
+        <label>Compare with
+          <select id="baseline" disabled>
+            <option value="rails">Rails + Puma</option>
+            <option value="express">Express + EJS + Sequelize</option>
+            <option value="django">Django + Gunicorn</option>
+            <option value="phoenix">Phoenix + Ecto + HEEx</option>
+            <option value="fastapi">FastAPI + SQLAlchemy + Jinja2</option>
+            <option value="kemal">Kemal + Jennifer + ECR</option>
+          </select>
+        </label>
+      </div>
+      <div class="metrics" aria-live="polite">
+        <div id="cpu">
+          <h2><span>93%</span> less CPU</h2>
+          <div class="bar"><b>Soli</b>41 µs/req<meter max="616" value="41"></meter></div>
+          <div class="bar"><b>Rails</b><span>616 µs/req</span><meter max="616" value="616"></meter></div>
+        </div>
+        <div id="ram">
+          <h2><span>88%</span> less RAM</h2>
+          <div class="bar"><b>Soli</b>135 MB<meter max="1157" value="135"></meter></div>
+          <div class="bar"><b>Rails</b><span>1,157 MB</span><meter max="1157" value="1157"></meter></div>
+        </div>
+      </div>
+      <div class="bench-row note">
+        <p>App servers only. CPU time per request with SoliDB query caching off and HTML caching enabled. Memory measured separately as process group PSS after 30 seconds under load.</p>
+        <a href="https://soli.solisoft.net/docs/getting-started/benchmarks">Methodology &amp; source ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="stack" aria-labelledby="stack-title">
+    <div class="section-head">
+      <div><p class="eyebrow">01 / THE COMPONENTS</p><h2 id="stack-title">Meet the stack.</h2></div>
+      <p>Start with the pieces your application needs. Each has its own documentation and can be explored on its own.</p>
+    </div>
+    <div class="cards">
+      <article class="card orange" id="soli">
+        <div class="card-top"><span class="glyph" aria-hidden="true">⟨/⟩</span><span class="category">LANGUAGE &amp; FRAMEWORK</span></div>
+        <h3>Soli</h3><p>A full-stack language with LiveView, an ORM, background jobs and code-graph tools for developers and agents.</p>
+        <a href="https://soli.solisoft.net/docs">Soli documentation <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card blue" id="db">
+        <div class="card-top"><span class="glyph" aria-hidden="true">▤</span><span class="category">MULTI-MODEL DATABASE</span></div>
+        <h3>SoliDB</h3><p>Query documents, graphs, vectors and more with SDBQL. Built on Solistore, with transactions and geographic partitioning.</p>
+        <a href="https://solidb.solisoft.net/docs">SoliDB documentation <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card mint" id="kv">
+        <div class="card-top"><span class="glyph" aria-hidden="true">ϟ</span><span class="category">KEY–VALUE STORE</span></div>
+        <h3>SoliKV</h3><p>A sharded in-memory store for cache, sessions and pub/sub, with Redis protocol support and AOF and RDB persistence.</p>
+        <a href="https://kv.solisoft.net/docs">SoliKV documentation <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card pink" id="es">
+        <div class="card-top"><span class="glyph" aria-hidden="true">⇶</span><span class="category">EVENT STREAMING</span></div>
+        <h3>SoliES</h3><p>A distributed event log with partitioned topics, consumer groups and replay. Publish over HTTP or its binary protocol.</p>
+        <a href="https://es.solisoft.net/docs">SoliES documentation <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card cyan" id="proxy">
+        <div class="card-top"><span class="glyph" aria-hidden="true">⇄</span><span class="category">EDGE &amp; APPLICATION ROUTING</span></div>
+        <h3>Soli Proxy</h3><p>Terminate TLS, route HTTP/2 and WebSockets, and switch between blue-green deployments after a health check.</p>
+        <a href="https://proxy.solisoft.net/">Soli Proxy documentation <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card violet" id="one">
+        <div class="card-top"><span class="glyph" aria-hidden="true">◇</span><span class="category">CLUSTER ORCHESTRATION</span></div>
+        <h3>Soli One</h3><p>Declare what should run. Soli One places workloads across machines and supervises them through systemd.</p>
+        <a href="https://one.solisoft.net/overview">Soli One documentation <span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section wrap architecture" id="architecture" aria-labelledby="architecture-title">
+    <div class="section-head">
+      <div><p class="eyebrow">02 / ARCHITECTURE</p><h2 id="architecture-title">Follow the flow.</h2></div>
+      <p>Follow an example order through the stack, from the HTTPS request to the services it can call.</p>
+    </div>
+    <div class="explorer">
+      <div class="explorer-bar">
+        <span class="category">ORDER SERVICE / ILLUSTRATIVE TRACE</span>
+        <div class="scenarios" role="group" aria-label="Choose a trace" hidden>
+          <button type="button" data-trace="read" aria-pressed="true">Read a page</button>
+          <button type="button" data-trace="order" aria-pressed="false">Place an order</button>
+          <button type="button" data-trace="deploy" aria-pressed="false">Deploy an app</button>
+        </div>
+      </div>
+      <div class="explorer-main">
+        <div class="diagram" aria-label="Stack components">
+          <div class="edge"><a href="#proxy" data-node="proxy"><span>Edge</span>Soli Proxy</a></div>
+          <div class="application"><a href="#soli" data-node="soli"><span>Application</span>Soli</a></div>
+          <div class="services">
+            <a href="#db" data-node="db"><span>Data</span>SoliDB</a>
+            <a href="#kv" data-node="kv"><span>Cache</span>SoliKV</a>
+            <a href="#es" data-node="es"><span>Events</span>SoliES</a>
+          </div>
+          <div class="orchestration"><a href="#one" data-node="one"><span>Orchestration</span>Soli One</a></div>
+        </div>
+        <div class="trace">
+          <div class="trace-copy" aria-live="polite">
+            <p class="eyebrow" id="trace-mode">READ A PAGE</p>
+            <h3 id="trace-title">GET /orders</h3>
+            <ol id="trace-steps">
+              <li>Soli Proxy terminates HTTPS and forwards the request.</li>
+              <li>Soli handles the route and checks the application cache in SoliKV.</li>
+              <li>On a cache miss, Soli queries SoliDB, then renders the page.</li>
+            </ol>
+          </div>
+          <a class="trace-link" href="https://soli.solisoft.net/docs" id="trace-link">Explore Soli ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="lab" aria-labelledby="lab-title">
+    <div class="section-head">
+      <div><p class="eyebrow">03 / INTERACTIVE LAB</p><h2 id="lab-title">One order.<br>Two deliveries?</h2></div>
+      <p>A worker sends an event, then crashes before marking it sent. Replay the order to see how a warehouse can avoid shipping twice.</p>
+    </div>
+    <div class="lab">
+      <div class="lab-controls">
+        <span class="category">BROWSER SIMULATION · ORDER #1042</span>
+        <label><input id="dedupe" type="checkbox" checked> Ignore duplicate events</label>
+      </div>
+      <div class="ledger" aria-live="polite">
+        <div><small>SoliDB · orders</small><strong id="orders">0</strong>saved</div>
+        <div><small>SoliES · order.placed</small><strong id="events">0</strong>published</div>
+        <div><small>Warehouse · dispatch</small><strong id="shipments">0</strong>shipments</div>
+      </div>
+      <div class="lab-body">
+        <div>
+          <h3 id="stage">Ready for checkout</h3>
+          <p id="explanation" role="status">Save the order and its pending event in the same transaction. If the transaction rolls back, neither record survives.</p>
+          <div class="actions">
+            <button type="button" class="button primary" id="advance">Place order →</button>
+            <button type="button" class="button secondary" id="reset">Reset</button>
+          </div>
+        </div>
+        <div class="log"><span class="category">EVENT LOG</span><ol id="history"><li>Waiting for POST /orders</li></ol></div>
+      </div>
+    </div>
+    <p class="lab-note">The event keeps the same ID across retries. A consumer can store that ID alongside the dispatch record in one transaction. If a carrier handles shipping externally, pass the same idempotency key to its API.</p>
+  </section>
+
+  <section class="section wrap" id="code" aria-labelledby="code-title">
+    <div class="section-head">
+      <div><p class="eyebrow">04 / IMPLEMENTATION</p><h2 id="code-title">Inside the order desk.</h2></div>
+      <p>Find paid orders, inspect a single document and track down the code that handles a refund. Open each example to see the relevant layer.</p>
+    </div>
+    <div class="examples">
+      <details open>
+        <summary><span>Soli</span> List paid orders</summary>
+        <div class="example">
+          <p>The controller asks the Order model for the latest paid orders. Soli exposes the result to the index view through <code>@orders</code>.<a href="https://soli.solisoft.net/docs">Read the framework guide ↗</a></p>
+          <pre><code><b>class</b> OrdersController &lt; Controller
+  <b>def</b> index
+    @orders = Order.where({ <i>"status"</i>: <i>"paid"</i> }).order(<i>"created_at"</i>, <i>"desc"</i>).limit(20).all
+  <b>end</b>
+<b>end</b></code></pre>
+        </div>
+      </details>
+      <details>
+        <summary><span>SDBQL</span> Inspect order #1042</summary>
+        <div class="example">
+          <p>Use a document key to look up the order directly in SoliDB. Project only the fields needed to check payment and dispatch.<a href="https://solidb.solisoft.net/docs">Explore SDBQL ↗</a></p>
+          <pre><code><b>FOR</b> o <b>IN</b> orders
+  <b>FILTER</b> o._key == <i>"1042"</i>
+  <b>RETURN</b> {
+    payment: o.status,
+    dispatch: o.dispatch_id
+  }</code></pre>
+        </div>
+      </details>
+      <details>
+        <summary><span>Soli CLI</span> Trace a refund through the code</summary>
+        <div class="example">
+          <p>Build a graph from the application directory, then search for the refund flow. One hop brings in related code. JSON output lets an agent inspect the matches.<a href="https://soli.solisoft.net/ai">See the agent tools ↗</a></p>
+          <pre><code>soli graph build .
+soli graph query <i>"refund flow"</i> --json --limit 5 --hops 1</code></pre>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section wrap" id="decisions" aria-labelledby="decisions-title">
+    <div class="section-head">
+      <div><p class="eyebrow">05 / OPERATIONS</p><h2 id="decisions-title">When things break.</h2></div>
+      <p>Choose a failure to see which part of the order service should respond and what to check before resuming traffic.</p>
+    </div>
+    <div class="examples">
+      <details open><summary><span>SoliKV</span> The cache is empty</summary>
+        <p>Read the order from SoliDB and repopulate the cache with a short expiry. If many requests miss at once, let one request rebuild the entry while the others wait. Check database load as the cache warms up.</p></details>
+      <details><summary><span>Soli Proxy</span> A release fails its health check</summary>
+        <p>In a blue-green deployment, the current slot keeps serving requests while the new slot starts. If the new app fails its readiness check, inspect its startup logs and verify the configured health endpoint before retrying.</p></details>
+      <details><summary><span>Soli One</span> A machine goes offline</summary>
+        <p>For a mobile workload, check that another node has enough capacity and meets its placement constraints. Verify the replacement service is healthy and reachable. Stateful services also need their own replication and recovery plan.</p></details>
+      <details><summary><span>SoliDB</span> A geographic zone is unavailable</summary>
+        <p>For a collection partitioned by region, a write may fail if its assigned zone is unavailable. Keep the operation pending and retry with a stable request ID once the zone recovers. Routing it elsewhere could violate the placement rule.</p></details>
+    </div>
+  </section>
+
+  <section class="wrap closing" aria-labelledby="start-title">
+    <div><p class="eyebrow">06 / GET STARTED</p><h2 id="start-title">Write the first line.</h2><p>Try the language in your browser or follow the guide to run your first app.</p></div>
+    <div class="actions">
+      <a class="button primary" href="https://soli.solisoft.net/playground">Open playground <span aria-hidden="true">↗</span></a>
+      <a class="button secondary" href="https://soli.solisoft.net/docs/getting-started/installation">Start building <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</main>

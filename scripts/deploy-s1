@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Install separately on the host as ~/bin/deploy-stack, outside the web root.
+set -euo pipefail
+export PATH=/usr/local/bin:/usr/bin:/bin
+cd "$HOME"
+site=stack.solisoft.net
+target="$HOME/sites/$site"
+repo="$HOME/repos/$site.git"
+sha=${SSH_ORIGINAL_COMMAND:-}
+[[ $sha =~ ^[0-9a-f]{40}$ ]]
+exec 9>"$HOME/repos/stack-deploy.lock"
+flock -w 60 9
+git --git-dir="$repo" fetch --quiet --depth=1 https://github.com/solisoft/stack.git refs/heads/main
+[[ $(git --git-dir="$repo" rev-parse FETCH_HEAD) == "$sha" ]] || { echo "main has moved"; exit 1; }
+stage=$(mktemp -d "$HOME/releases/stack.XXXXXXXX")
+chmod 755 "$stage"
+trap 'rm -rf "$stage"' EXIT
+git --git-dir="$repo" archive "$sha" app config public soli.toml | tar -x -C "$stage"
+echo "$sha" > "$stage/public/revision.txt"
+if [[ ! -d $target ]]; then
+  git --git-dir="$repo" show "$sha:app.infos" > "$stage/app.infos"
+  mv -T "$stage" "$target"
+else
+  test -f "$target/app.infos"
+  rsync -rt --delete-delay --delay-updates "$stage"/{app,config,public,soli.toml} "$target/"
+  soli-proxy deploy -c "$HOME/proxy.conf" "$site"
+fi
+for attempt in {1..35}; do
+  if curl -kfsS --resolve "$site:443:127.0.0.1" -m 5 "https://$site/up" -o /dev/null &&
+     [[ $(curl -kfsS --resolve "$site:443:127.0.0.1" -m 5 "https://$site/revision.txt") == "$sha" ]]; then
+    echo "Serving $sha"
+    exit 0
+  fi
+  sleep 2
+done
+exit 1

@@ -51,7 +51,7 @@
   <section class="section wrap" id="stack" aria-labelledby="stack-title">
     <div class="section-head">
       <div><p class="eyebrow">01 / THE COMPONENTS</p><h2 id="stack-title">Meet the stack.</h2></div>
-      <p>Start with the pieces your application needs. Each has its own documentation and can be explored on its own.</p>
+      <p>Start with the pieces your application needs. <a class="compare" href="/docs">Why we built these six tools →</a></p>
     </div>
     <div class="cards">
       <article class="card orange" id="soli">
@@ -223,3 +223,4 @@ soli graph query <i>"refund flow"</i> --json --limit 5 --hops 1</code></pre>
     </div>
   </section>
 </main>
+<script defer src="/assets/stack.js?v=2"></script>

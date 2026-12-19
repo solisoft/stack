@@ -4,29 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= @title %></title>
-  <meta name="description" content="Meet the six Rust-powered tools in the Soli stack. Build applications, work with data and run services on your own machines.">
+  <meta name="description" content="<%= @description %>">
   <meta name="theme-color" content="#faf9f6">
-  <link rel="canonical" href="https://stack.solisoft.net/">
+  <link rel="canonical" href="https://stack.solisoft.net<%= @path %>">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Soli Stack — Build more. Use less CPU and RAM.">
-  <meta property="og:description" content="Compare CPU per request and memory under load, then try Soli in your browser.">
-  <meta property="og:url" content="https://stack.solisoft.net/">
+  <meta property="og:title" content="<%= @title %>">
+  <meta property="og:description" content="<%= @description %>">
+  <meta property="og:url" content="https://stack.solisoft.net<%= @path %>">
   <meta property="og:image" content="https://stack.solisoft.net/assets/processor.webp">
   <link rel="icon" href="/assets/layers.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/stack.css">
-  <script defer src="/assets/stack.js"></script>
+  <link rel="stylesheet" href="/assets/stack.css?v=2">
+  <script defer src="/assets/menu.js"></script>
 </head>
-<body>
+<body data-no-nav>
   <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <div class="wrap top-inner">
       <a class="brand" href="/" aria-label="Soli Stack home"><span class="mark" aria-hidden="true"></span>Soli<span>Stack</span></a>
       <button class="menu" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
       <nav id="navigation" aria-label="Main navigation">
-        <a href="https://soli.solisoft.net/docs">Docs</a>
-        <a href="#benchmarks">Benchmarks</a>
-        <a href="#stack">The stack</a>
-        <a href="#architecture">Architecture</a>
+        <a href="/docs">Docs</a>
+        <a href="/#benchmarks">Benchmarks</a>
+        <a href="/#stack">The stack</a>
+        <a href="/#architecture">Architecture</a>
         <a href="https://github.com/solisoft">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
       <a class="start" href="https://soli.solisoft.net/docs/getting-started/installation">Get started ↗</a>

@@ -1,0 +1,77 @@
+<main id="main" class="guide">
+  <div class="wrap">
+    <header class="guide-head">
+      <p class="eyebrow">SOLI STACK / DOCUMENTATION</p>
+      <h1>Why we built <em>each tool.</em></h1>
+      <p>What does it take to get an order from checkout to the warehouse? Start with a web app and a database. The other four tools solve problems you may encounter as traffic grows or you add machines.</p>
+    </header>
+    <div class="guide-body">
+      <nav class="contents" aria-label="Tools">
+        <a href="#soli"><span>01</span> Soli</a>
+        <a href="#db"><span>02</span> SoliDB</a>
+        <a href="#kv"><span>03</span> SoliKV</a>
+        <a href="#es"><span>04</span> SoliES</a>
+        <a href="#proxy"><span>05</span> Soli Proxy</a>
+        <a href="#one"><span>06</span> Soli One</a>
+      </nav>
+      <div class="chapters">
+        <section id="soli">
+          <p class="eyebrow">01 / LANGUAGE &amp; WEB FRAMEWORK</p>
+          <h2>Soli</h2>
+          <h3>How much setup should a checkout page take?</h3>
+          <p>Even a small checkout needs routing, validation, database access and a way to render errors. We built Soli to keep those pieces together. One binary gives you the language, MVC framework, web server and test runner.</p>
+          <p>When a customer submits an order, the router sends the request to a controller. The model checks the quantity, and the view can show an error next to the field. You can test that path with the same tool you use to run the app.</p>
+          <pre><code>soli new shop
+soli serve shop</code></pre>
+          <div class="resources"><a href="https://soli.solisoft.net/docs">Soli docs ↗</a><a href="https://soli.solisoft.net/playground">Try the language ↗</a><a href="/#benchmarks">Compare CPU &amp; RAM →</a></div>
+        </section>
+        <section id="db">
+          <p class="eyebrow">02 / MULTI-MODEL DATABASE</p>
+          <h2>SoliDB</h2>
+          <h3>What has to be saved together?</h3>
+          <p>An order contains a list of items, belongs to a customer and has a history. We built SoliDB so one database can store documents and query relationships through the same language, SDBQL.</p>
+          <p>At checkout, save the order and a record of the event waiting to be sent in one transaction. If the write fails, neither record survives. A worker can pick up pending events after a restart.</p>
+          <pre><code>FOR order IN orders
+  FILTER order.status == "paid"
+  RETURN order._key</code></pre>
+          <div class="resources"><a href="https://solidb.solisoft.net/docs">SoliDB docs ↗</a><a href="https://solidb.solisoft.net/docs/sdbql">Learn SDBQL ↗</a><a href="/#code">Inspect an order →</a></div>
+        </section>
+        <section id="kv">
+          <p class="eyebrow">03 / IN-MEMORY KEY–VALUE STORE</p>
+          <h2>SoliKV</h2>
+          <h3>Should every page refresh hit the database?</h3>
+          <p>Customers often reload a tracking page while its contents stay the same. We built SoliKV to serve frequently read values from memory across CPU cores. It speaks the Redis protocol, so many applications can keep their existing client.</p>
+          <p>Cache a tracking summary for 30 seconds. When the key expires, read the current order from SoliDB and refill the cache. Use the database directly for decisions that need fresh data, such as whether to issue a refund.</p>
+          <pre><code>SET tracking:1042 "packed" EX 30
+GET tracking:1042</code></pre>
+          <div class="resources"><a href="https://kv.solisoft.net/docs">SoliKV docs ↗</a><a href="https://kv.solisoft.net/docs/commands">Command reference ↗</a><a href="https://kv.solisoft.net/docs/persistence">Persistence ↗</a></div>
+        </section>
+        <section id="es">
+          <p class="eyebrow">04 / EVENT STREAMING</p>
+          <h2>SoliES</h2>
+          <h3>What if the warehouse is offline?</h3>
+          <p>Checkout, email and shipping run at different speeds. We built SoliES as a compact event log so each consumer can keep its own place and replay retained events. You can explore how that works with a single broker.</p>
+          <p>A worker publishes <code>order.placed</code>. Email can send a receipt immediately. Shipping can catch up later from its saved position. If the worker retries, the warehouse checks the event ID before creating a second shipment.</p>
+          <div class="resources"><a href="https://es.solisoft.net/docs">SoliES docs ↗</a><a href="https://es.solisoft.net/docs/demo">Run the demo ↗</a><a href="/#lab">Replay a delivery →</a></div>
+        </section>
+        <section id="proxy">
+          <p class="eyebrow">05 / HTTPS &amp; ROUTING</p>
+          <h2>Soli Proxy</h2>
+          <h3>Can checkout stay open during a release?</h3>
+          <p>Starting a process tells you very little about whether it can serve a customer. We built Soli Proxy to put HTTPS, routing and deployment health checks in the same place, where requests enter the application.</p>
+          <p>During a blue-green deployment, the current version handles orders while the new version starts on another port. The proxy checks the new version before switching traffic. If that check fails, the current version keeps serving requests.</p>
+          <div class="resources"><a href="https://proxy.solisoft.net/docs">Soli Proxy docs ↗</a><a href="https://proxy.solisoft.net/docs/apps">Deploy an app ↗</a><a href="/#architecture">Explore the request path →</a></div>
+        </section>
+        <section id="one">
+          <p class="eyebrow">06 / CLUSTER ORCHESTRATION</p>
+          <h2>Soli One</h2>
+          <h3>Which machine should run the next worker?</h3>
+          <p>With several servers, finding spare CPU and RAM by hand becomes a job of its own. We built Soli One so you can describe the work that needs to run and let the scheduler choose a machine that fits. Each host supervises its services with systemd.</p>
+          <p>When shipping falls behind, check cluster capacity with <code>one top</code> and request another worker. A worker that stores its progress in the event log can move between hosts. A database tied to a local disk needs a separate recovery plan.</p>
+          <div class="resources"><a href="https://one.solisoft.net/overview">Soli One docs ↗</a><a href="https://one.solisoft.net/tutorial">Follow the tutorial ↗</a><a href="https://one.solisoft.net/scheduling">How scheduling works ↗</a></div>
+        </section>
+        <a class="button primary" href="https://soli.solisoft.net/docs/getting-started/installation">Build your first Soli app ↗</a>
+      </div>
+    </div>
+  </div>
+</main>

@@ -2,6 +2,7 @@
 set -euo pipefail
 soli lint
 node --check public/assets/stack.js
+node --check public/assets/menu.js
 temp=$(mktemp -d)
 soli serve . --port 19347 --strict-port --workers 1 >"$temp/server.log" 2>&1 &
 pid=$!
@@ -12,6 +13,11 @@ kill -0 "$pid"
 curl -fsS -m 8 "$base/" -o "$temp/home"
 grep -Fq 'id="benchmarks"' "$temp/home"
 grep -Fq 'https://soli.solisoft.net/playground' "$temp/home"
-for file in stack.css stack.js layers.svg processor.webp space-grotesk.woff2; do
+grep -Fq 'href="/docs"' "$temp/home"
+curl -fsS -m 8 "$base/docs" -o "$temp/docs"
+for tool in soli db kv es proxy one; do
+  grep -Fq "id=\"$tool\"" "$temp/docs"
+done
+for file in stack.css menu.js stack.js layers.svg processor.webp space-grotesk.woff2; do
   curl -fsS -m 8 "$base/assets/$file" | cmp - "public/assets/$file"
 done

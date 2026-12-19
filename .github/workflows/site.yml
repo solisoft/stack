@@ -57,4 +57,6 @@ jobs:
           curl -fsS --retry 4 "$site/up" -o /dev/null
           curl -fsS --retry 4 "$site/" -o home.html
           grep -Fq 'id="benchmarks"' home.html
+          curl -fsS --retry 4 "$site/docs" -o docs.html
+          grep -Fq 'id="one"' docs.html
           test "$(curl -fsS --retry 4 "$site/revision.txt?rev=$GITHUB_SHA")" = "$GITHUB_SHA"

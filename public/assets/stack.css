@@ -282,3 +282,29 @@ meter::-moz-meter-bar { background: var(--fill); }
   .brand { font-size: 18px; }
   .start { padding-inline: 8px; }
 }
+
+.guide { background: #faf9f6; color: #141414; padding: clamp(36px, 5vw, 78px) 0 84px; }
+.guide .eyebrow, .contents span { color: #b33606; }
+.guide h1 { font-size: clamp(3.4rem, 7vw, 6.5rem); text-wrap: balance; }
+.guide-head > p:last-child { max-width: 68ch; margin: 24px 0 0; font-size: clamp(1.05rem, 1.5vw, 1.28rem); color: #44423f; }
+.guide-body { margin-top: 44px; border-top: 1px solid #ccc9c3; display: grid; grid-template-columns: 24% minmax(0, 1fr); gap: 7%; }
+.contents { position: sticky; top: 20px; align-self: start; padding-top: 28px; }
+.contents a { display: flex; align-items: center; gap: 15px; padding: 12px 0; border-bottom: 1px solid #ddd9d2; font: 650 1.15rem var(--display); }
+.contents span { font: .82rem var(--mono); }
+.contents a:hover, .resources a:hover { color: #b33606; }
+.chapters { max-width: 74ch; }
+.chapters section { padding: 42px 0; }
+.chapters section + section { border-top: 1px solid #ccc9c3; }
+.chapters .eyebrow { margin-bottom: 12px; }
+.chapters h2 { font-size: clamp(2.7rem, 4vw, 4rem); }
+.chapters h3 { margin-top: 24px; font-size: clamp(1.35rem, 2vw, 1.7rem); line-height: 1.2; letter-spacing: -.035em; }
+.chapters p:not(.eyebrow) { color: #393734; font-size: 1.06rem; line-height: 1.72; }
+.chapters pre { padding: 18px 22px; background: #191919; color: #ffac7b; border-radius: 8px; overflow-x: auto; }
+.resources { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 24px; }
+.resources a { font-weight: 650; font-size: .94rem; text-decoration: underline; text-underline-offset: 5px; }
+@media (max-width: 760px) {
+  .guide-body { display: block; margin-top: 26px; }
+  .contents { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; padding-top: 0; }
+  .contents a { font-size: 1rem; gap: 8px; }
+  .chapters section { padding: 30px 0; }
+}

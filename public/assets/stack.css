@@ -283,6 +283,19 @@ meter::-moz-meter-bar { background: var(--fill); }
   .start { padding-inline: 8px; }
 }
 
+p code {
+  font: 600 .9em/1.35 var(--mono);
+  color: #ffbc96;
+  background: #38241c;
+  border: 1px solid #78472d;
+  border-radius: .32em;
+  padding: .08em .32em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.guide p code { color: #942e05; background: #ffebde; border-color: #efb38f; }
+
 .guide { background: #faf9f6; color: #141414; padding: clamp(36px, 5vw, 78px) 0 84px; }
 .guide .eyebrow, .contents span { color: #b33606; }
 .guide h1 { font-size: clamp(3.4rem, 7vw, 6.5rem); text-wrap: balance; }

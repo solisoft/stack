@@ -128,13 +128,17 @@ function compareMetric(id, name, value, unit) {
   panel.querySelector("h2 span").textContent = Math.round(100 * (1 - soli.value / value)) + "%";
   panel.querySelector(".bar:last-child b").textContent = name;
   panel.querySelector(".bar:last-child span").textContent = value.toLocaleString("en-US") + unit;
+  return value - soli.value;
 }
 
 const baseline = document.getElementById("baseline");
 baseline.disabled = false;
 function updateComparison() {
   const [name, cpu, memory] = baselines[baseline.value];
-  compareMetric("cpu", name, cpu, " µs/req");
+  // One microsecond per request adds up to one second per million requests.
+  const seconds = compareMetric("cpu", name, cpu, " µs/req");
+  document.getElementById("cpu-delta").textContent = seconds.toLocaleString("en-US") + " fewer CPU seconds";
+  document.getElementById("cpu-reference").textContent = name;
   compareMetric("ram", name, memory, " MB");
 }
 baseline.addEventListener("change", updateComparison);

@@ -1,6 +1,12 @@
 <main id="main">
   <section class="hero wrap" aria-labelledby="headline">
     <div class="hero-copy">
+      <p class="leaf-line">
+        <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 18C0 5 15 8 21 3c0 12-4 19-16 15ZM2 22l13-12"/>
+        </svg>
+        A leaf in your logo saves zero CPU cycles.
+      </p>
       <h1 id="headline">Build more.<br>Use less CPU<br><em>and RAM.</em></h1>
       <p class="intro">Soli combines a language and a full MVC framework in one binary. Build your app, query your data and deploy on your own machines.</p>
       <div class="actions">
@@ -42,8 +48,11 @@
           <div class="bar"><b>Rails</b><span>1,157 MB</span><meter max="1157" value="1157"></meter></div>
         </div>
       </div>
+      <p class="cpu-budget" aria-live="polite" aria-atomic="true">
+        <strong id="cpu-delta">575 fewer CPU seconds</strong> per million requests compared with <span id="cpu-reference">Rails</span>.
+      </p>
       <div class="bench-row note">
-        <p>App servers only. CPU time per request with SoliDB query caching off and HTML caching enabled. Memory measured separately as process group PSS after 30 seconds under load.</p>
+        <p>App servers only. The million-request estimate scales the measured CPU time per request. This test doesn’t measure energy use or CO₂ emissions. CPU time per request with SoliDB query caching off and HTML caching enabled. Memory measured separately as process group PSS after 30 seconds under load.</p>
         <a href="https://soli.solisoft.net/docs/getting-started/benchmarks">Methodology &amp; source ↗</a>
       </div>
     </div>
@@ -267,4 +276,4 @@ soli graph query <i>"refund flow"</i> --json --limit 5 --hops 1</code></pre>
     </div>
   </section>
 </main>
-<script defer src="/assets/stack.js?v=3"></script>
+<script defer src="/assets/stack.js?v=4"></script>

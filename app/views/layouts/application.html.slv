@@ -20,7 +20,7 @@
   <meta name="twitter:image" content="https://stack.solisoft.net/assets/<%= @card %>">
   <meta name="twitter:image:alt" content="<%= @title %> A layered Soli chip with a glowing orange core.">
   <link rel="icon" href="/assets/layers.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/stack.css?v=6">
+  <link rel="stylesheet" href="/assets/stack.css?v=7">
   <script defer src="/assets/menu.js"></script>
 </head>
 <body data-no-nav>
